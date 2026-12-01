@@ -25,7 +25,7 @@ import { Presentation } from './present.js';
 import { Placards } from './placards.js';
 import { Talk } from './talk.js';
 import { Atmosphere, buildPathLamps } from './atmosphere.js';
-import { initLampPool, updateLamps, flushPendingGlows, buildLampHalos } from './lamps.js';
+import { initLampPool, updateLamps, flushPendingGlows, buildLampHalos, setLampPoolVisible } from './lamps.js';
 import { softDot } from './textures.js';
 import { updateFloraUniforms, updateAllLOD } from './flora.js';
 let traffic, ghInterior, ghGroup, atmos, shade, aquarium, crowd, flows, seasons, present, placards, talk;
@@ -130,7 +130,8 @@ async function build() {
   ui.present = present; ui.onResize = onResize;
   placards = new Placards(scene, ui); talk = new Talk(crowd, ui); ui.talk = talk; ui.placards = placards;
   window.papaya.ui = ui;
-  renderer.compile(scene, camera);
+  await step(97, 'Warming up the shaders…');
+  warmup();
   await step(100, 'Ready.');
   enterBtn.disabled = false; presentBtn.disabled = false;
   enterBtn.focus();
@@ -164,6 +165,29 @@ function setQuality(low) {
   if (env.sun.shadow.mapSize.x !== sz) { env.sun.shadow.mapSize.set(sz, sz); env.sun.shadow.map && env.sun.shadow.map.dispose(); env.sun.shadow.map = null; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.25 : (isTouch ? 1.5 : 2)));
   onResize();
+}
+
+/* ---------------- shader warm-up ----------------
+   Every shader variant is compiled behind the loader, so nothing compiles mid-walk:
+   hidden LOD levels, the greenhouse interior, day and night light counts, shadow depth and bloom. */
+function warmup() {
+  const hidden = [];
+  scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+  const nl = env.nightLights.map(l => l.visible);
+  for (const on of [false, true]) {
+    setLampPoolVisible(on); env.nightLights.forEach(l => (l.visible = on));
+    renderer.compile(scene, camera);
+  }
+  // one real render from high up (wide shadow box) compiles the shadow-depth and bloom programs
+  const p = camera.position.clone(), q = camera.quaternion.clone();
+  camera.position.set(58, 72, 92); camera.lookAt(-4, 0, -2);
+  env.setShadowBox(85);
+  try { renderer.render(scene, camera); if (composer) composer.render(); } catch (e) { console.warn(e); }
+  setLampPoolVisible(false); env.nightLights.forEach((l, i) => (l.visible = nl[i]));
+  hidden.forEach(o => (o.visible = false));
+  camera.position.copy(p); camera.quaternion.copy(q);
+  env.setShadowBox(34);
+  renderer.render(scene, camera);
 }
 
 /* ---------------- loop ---------------- */
@@ -212,6 +236,7 @@ function onResize() {
   const w = Math.max(1, Math.round(r.width || innerWidth)), h = Math.max(1, Math.round(r.height || innerHeight));
   camera.aspect = w / h; camera.updateProjectionMatrix();
   renderer.setSize(w, h, false);
+  composer.setPixelRatio(renderer.getPixelRatio());
   composer.setSize(w, h);
 }
 addEventListener('resize', onResize);
@@ -230,7 +255,7 @@ presentBtn.addEventListener('click', () => enterWorld(true));
 /* ---------------- test / screenshot hooks ---------------- */
 window.papaya = {
   ready: false, fps: 0, scene, camera, renderer, env, player, THREE,
-  info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: window.papaya.fps }),
+  info: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: window.papaya.fps, pr: renderer.getPixelRatio(), programs: renderer.info.programs.length }),
   view(px, py, pz, tx, ty, tz) {
     player.tween = null; player.mode = 'walk';
     camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz);

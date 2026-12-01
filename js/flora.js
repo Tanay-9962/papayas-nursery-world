@@ -413,7 +413,7 @@ export function heroBushGeo(kind, hi, seed = 1) {
  */
 export class LODPlants {
   constructor(parent, hiGeo, loGeo, mat, items, { near = 8, cast = true, colorJitter = 0.06 } = {}) {
-    this.items = items; this.near = near; this.t = 0;
+    this.items = items; this.near = near; this.t = Math.random() * 0.25; this.key = '';   // staggered timers: no shared spike
     this.hi = new THREE.InstancedMesh(hiGeo, mat, items.length);
     this.lo = new THREE.InstancedMesh(loGeo, mat, items.length);
     for (const m of [this.hi, this.lo]) { m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; parent.add(m); }
@@ -426,6 +426,11 @@ export class LODPlants {
   update(cam, dt, force = false) {
     this.t -= dt; if (!force && this.t > 0) return; this.t = 0.25;
     const n2 = (cam.y > 20 || LODPlants.forceLo ? 0 : this.near) ** 2;
+    // only rewrite (and re-upload) the instance buffers when the near set actually changed
+    let key = '';
+    for (let i = 0; i < this.items.length; i++) { const it = this.items[i], dx = it.x - cam.x, dz = it.z - cam.z; if (dx * dx + dz * dz < n2) key += i + ','; }
+    if (!force && key === this.key) return;
+    this.key = key;
     let h = 0, l = 0;
     this.items.forEach((it, i) => {
       const dx = it.x - cam.x, dz = it.z - cam.z;

@@ -48,4 +48,9 @@
 | Z7 Potting yard | x 32…70, z −35…−14 | sheet-roof shed, soil heap, coco-peat sacks, polybag pyramids, tank, vermicompost, tempo; service gate x 62…67 | |
 
 ## Critique log
-(filled in during review rounds)
+**Round 1 (checkpoint, 1 Dec).** Trees cluttered the bed field and read as dark shards. Beds read as green carpets, not polybags. Sign leaves were too small, the haze too beige, the shop roof too plain, and the street was empty. All were fixed in the "Go" pass: edge-only open canopies, polybag edge rows with brick edging and wet earth, 3× leaves, a Mangalore tile roof with lattices, a blue-grey haze, varied neighbours and parked vehicles.
+
+**Round 2 (Phase 3 live, 1 Dec night).**
+- *Stutter:* measured on the live site in Chromium on an Apple M3 (2048×1536 canvas). Steady render cost is 8–9 ms per frame, but the first view of the spine froze for ~530 ms, and the shade tunnel and overview for 50–160 ms. The cause was first-use shader compiles, plus whole-scene recompiles each time a night lamp light switched off out of range.
+  - Fixes: all shader variants compile behind the loader (`warmup()` in `main.js`; the program count now stays at 202 through every view, night, overview and Present). Pool lights hold their visibility at night and only change intensity. Plant LOD timers are staggered and only re-upload when the near set changes. Tree LOD skips rewrites unless the camera moved more than 3 m.
+- *Still open (accepted):* the café board shows a symbol rather than a menu, since no menu is on record. Popular picks and prices stay marked as estimates.

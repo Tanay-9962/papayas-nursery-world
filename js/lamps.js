@@ -32,13 +32,15 @@ export function updateLamps(cam, dt) {
   const n = env.night;
   if (halo) { halo.material.opacity = 0.85 * n; halo.visible = n > 0.02; halo.material.size = cam.y > 20 ? 3.5 : 1.6; }
   if (n < 0.02) { for (const l of pool) l.visible = false; return; }
+  for (const l of pool) l.visible = true;
   t -= dt;
   if (t <= 0) {
     t = 0.3;
     const sorted = lamps.map(l => [l, l.pos.distanceToSquared(cam)]).sort((a, b) => a[1] - b[1]);
     pool.forEach((pl, i) => {
       const e = sorted[i];
-      if (!e || e[1] > 70 * 70) { pl.visible = false; pl.userData.lamp = null; return; }
+      // never toggle a single light's visibility at night: a change in light count recompiles every lit shader (stutter)
+      if (!e || e[1] > 70 * 70) { pl.visible = true; pl.intensity = 0; pl.userData.lamp = null; return; }
       pl.userData.lamp = e[0]; pl.position.copy(e[0].pos); pl.color.copy(e[0].color); pl.distance = e[0].distance; pl.visible = true;
     });
   }
@@ -59,3 +61,6 @@ export function flushPendingGlows(environment) {
   for (const [m, d, n] of bulbMat.pending || []) environment.glow(m, d, n);
   bulbMat.pending = [];
 }
+
+/** For shader warm-up: show/hide the whole pool at once (day and night light counts). */
+export function setLampPoolVisible(v) { for (const l of pool) l.visible = v; }

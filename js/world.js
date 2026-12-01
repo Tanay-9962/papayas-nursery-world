@@ -240,6 +240,10 @@ export function updateTreeLOD(cam, dt, far = 60) {
   if (!treeLOD.bb) return;
   if (cam.y > 20) far = 1e4;            // overview: full trees everywhere
   treeLOD.timer -= dt; if (treeLOD.timer > 0) return; treeLOD.timer = 0.25;
+  // skip the rewrite unless the camera moved a few metres or crossed between eye level and overview
+  const ov = cam.y > 20, lc = treeLOD.lastCam;
+  if (lc && lc.ov === ov && (lc.x - cam.x) ** 2 + (lc.z - cam.z) ** 2 < 9) return;
+  treeLOD.lastCam = { x: cam.x, z: cam.z, ov };
   const f2 = far * far; let nb = 0;
   for (const g of treeLOD.groups) {
     let n = 0;
