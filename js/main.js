@@ -22,11 +22,13 @@ import { Soundscape } from './audio.js';
 import { Flows } from './flows.js';
 import { Seasons } from './seasons.js';
 import { Presentation } from './present.js';
+import { Placards } from './placards.js';
+import { Talk } from './talk.js';
 import { Atmosphere, buildPathLamps } from './atmosphere.js';
 import { initLampPool, updateLamps, flushPendingGlows, buildLampHalos } from './lamps.js';
 import { softDot } from './textures.js';
 import { updateFloraUniforms, updateAllLOD } from './flora.js';
-let traffic, ghInterior, ghGroup, atmos, shade, aquarium, crowd, flows, seasons, present;
+let traffic, ghInterior, ghGroup, atmos, shade, aquarium, crowd, flows, seasons, present, placards, talk;
 const audio = new Soundscape();
 
 const params = new URLSearchParams(location.search);
@@ -83,6 +85,8 @@ async function build() {
   await step(5, 'Waking up the fonts…');
   await document.fonts.load('700 100px "Noto Sans Devanagari"', 'पापया नर्सरी');
   await document.fonts.load('800 100px "Roboto Slab"', 'PAPAYA');
+  await document.fonts.load('italic 400 40px "Noto Serif"', 'Ocimum');
+  await document.fonts.load('700 40px "Noto Sans Devanagari"', 'शेवंती Ab');
   await document.fonts.ready;
   await step(12, 'Laying the red Deccan earth…');
   World.materials(); World.buildGround(scene);
@@ -122,8 +126,9 @@ async function build() {
   seasons = new Seasons(scene, env);
   flushPendingGlows(env);
   ui = new UI({ renderer, scene, camera, env, player, quality, isTouch, setQuality, audio, flows, seasons });
-  present = new Presentation({ camera, player, env, ui, audio });
+  present = new Presentation({ camera, player, env, ui, audio, scene });
   ui.present = present; ui.onResize = onResize;
+  placards = new Placards(scene, ui); talk = new Talk(crowd, ui); ui.talk = talk; ui.placards = placards;
   window.papaya.ui = ui;
   renderer.compile(scene, camera);
   await step(100, 'Ready.');
@@ -193,6 +198,7 @@ function frame() {
   aquarium && aquarium.update(t, camera.position);
   ui && ui.update(dt, t);
   flows && flows.update(t);
+  if (talk) { const busy = !ui || ui.cardOpen || ui.lightbox.open || present.active; talk.update(dt, player.mode, busy); placards.update(dt, camera.position, player.mode, busy || talk.talking); }
   seasons && seasons.update(dt, camera.position);
   audio.update(dt, camera.position, env.night);
   if (quality.bloom && (env.night > 0.05)) composer.render(); else renderer.render(scene, camera);

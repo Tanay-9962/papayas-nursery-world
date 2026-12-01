@@ -55,6 +55,9 @@ export const PEOPLE = [
   P({ id: 'tunnel', kind: 'custW', shirt: '#9fc3d8', pants: '#6b6b6b', act: 'walk', path: 'tunnel', speed: 0.7, offset: 0 }),
   P({ id: 'pots-browser', kind: 'cust', shirt: '#e9e5da', pants: '#4a5a3a', act: 'walk', path: 'pavilion', speed: 0.55, offset: 0 }),
   P({ id: 'to-scooter', kind: 'staffM', act: 'carry', path: 'scooter', speed: 1.0, offset: 0 }),
+  P({ id: 'greeter', kind: 'staffM', act: 'greet', at: [3.4, 31.6], face: Math.PI }),
+  P({ id: 'gardener', kind: 'staffM', act: 'idle', at: [-52.25, -9.2], face: Math.PI / 2 }),
+  P({ id: 'consultant', kind: 'custW', shirt: '#2f5a8a', pants: '#2a2f3a', act: 'idle', at: [24.4, 31.7], face: Math.PI / 2 }),
 ];
 
 /** Walking loops: points [x, z, pauseSeconds]. */
@@ -138,7 +141,11 @@ export class Crowd {
   update(dt, t, player) {
     for (const p of this.people) {
       let walk = 0;
-      if (p.path) {
+      if (p.talking) {
+        const ty = Math.atan2(-(p.talkTo.x - p.pos.x), -(p.talkTo.z - p.pos.z));
+        let dy = ty - p.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
+        p.yaw += dy * Math.min(1, dt * 5);
+      } else if (p.path) {
         const [x, z, yaw, seg] = this.sample(p.path, p.dist);
         if (p.wait > 0) { p.wait -= dt; }
         else {
@@ -159,6 +166,9 @@ export class Crowd {
         // turn smoothly
         let dy = yaw - p.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
         p.yaw += dy * Math.min(1, dt * 6);
+      } else if (p.face !== undefined) {
+        let dy = p.face - p.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
+        p.yaw += dy * Math.min(1, dt * 3);
       }
       p.walk = THREE.MathUtils.lerp(p.walk || 0, walk, Math.min(1, dt * 6));
       p.phase += dt * (p.act === 'push' ? 6 : 7) * p.walk * (p.speed || 1);
@@ -180,7 +190,8 @@ export class Crowd {
     let hipY = 0.9, lean = 0, legSw = Math.sin(ph) * 0.5 * p.walk, armSw = -Math.sin(ph) * 0.38 * p.walk;
     let armLx = armSw, armRx = -armSw, armLz = 0.06, armRz = -0.06, legLx = legSw, legRx = -legSw, headX = 0, bob = Math.abs(Math.cos(ph)) * 0.025 * p.walk;
     let itemAt = null;
-    switch (p.act) {
+    const act = p.talking ? (p.hasItem ? p.act : (p.act === 'fill' ? 'fill' : 'talk')) : p.act;
+    switch (act) {
       case 'cashier': armLx = -0.7 + Math.sin(t * 4) * 0.08; armRx = -0.75 + Math.sin(t * 4 + 1) * 0.08; headX = 0.25; break;
       case 'pay': armRx = -1.3 + Math.sin(t * 0.8) * 0.1; headX = 0.15; break;
       case 'water': armRx = -1.25; armLx = -1.05; armLz = 0.25; lean = 0.08; break;
@@ -190,6 +201,9 @@ export class Crowd {
       case 'carry': armRx = -2.9; armRz = -0.25; itemAt = 'shoulder'; break;
       case 'headload': armRx = -2.7; armLx = -2.7; armRz = -0.45; armLz = 0.45; itemAt = 'head'; break;
       case 'push': armLx = armRx = -0.75; lean = 0.2; break;
+      case 'greet': armRx = -0.4 + Math.max(0, Math.sin(t * 1.1)) * -1.6; armRz = -0.3; break;
+      case 'idle': armLx = -0.15; armRx = -0.1 + Math.sin(t * 0.7) * 0.05; break;
+      case 'talk': armRx = -0.55 + Math.sin(t * 3) * 0.25; armLx = -0.2; headX = -0.08; break;
     }
     if (p.point && p.walk < 0.2) { armRx = -1.55; armRz = -0.2; }       // the child points at the flowers when the family stops
     const set = (name, x, y, z, rx = 0, ry = 0, rz = 0, sc = 1) => {

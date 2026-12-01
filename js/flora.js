@@ -357,6 +357,7 @@ export const FLORA = {
   bougain: { leaves: { leaf: 'bougain', n: 28, len: 0.12, wid: 0.12, form: 'upright', height: 0.62, spread: 0.2 }, flowers: ['bract', 0.05, 3, 6, ['#c43a84', '#d24f94', '#b02d72']], tall: true },
   green: { leaves: { leaf: 'ovate', n: 26, len: 0.14, wid: 0.14, form: 'upright', height: 0.45, spread: 0.2 }, flowers: null, tall: true },
   ixora: { leaves: { leaf: 'ovate', n: 24, len: 0.12, wid: 0.12, form: 'upright', height: 0.45, spread: 0.17 }, flowers: ['ixora', 0.04, 1, 3, ['#e9603a', '#d84a2e', '#f07848']], tall: true },
+  poinsettia: { leaves: { leaf: 'ovate', n: 20, len: 0.14, wid: 0.14, form: 'upright', height: 0.42, spread: 0.18 }, flowers: ['bract', 0.07, 2, 4, ['#c8202e', '#d8303a', '#b81a28']], tall: true },
   acalypha: { leaves: { leaf: 'acalypha', n: 24, len: 0.14, wid: 0.14, form: 'upright', height: 0.4, spread: 0.18, mix: ['acalypha', 'croton'] }, flowers: null, tall: true },
   young: { leaves: { leaf: 'young', n: 8, len: 0.1, wid: 0.1, height: 0.09, spread: 0.08 }, flowers: null },
 };

@@ -327,6 +327,7 @@ export class UI {
       <h3>Real vs 3D gallery</h3><p class="muted">Tap a photo to see it beside the live 3D view.</p><div class="gallery"></div>
       <h3>Sources</h3><ul>${RESEARCH.sources.map(s => `<li>${s}</li>`).join('')}</ul>
       <h3>Assumptions</h3><ol>${RESEARCH.assumptions.map(s => `<li>${s}</li>`).join('')}</ol>
+      <h3>Estimated numbers (marked approx. or *)</h3><ul>${RESEARCH.estimates.map(s => `<li>${s}</li>`).join('')}</ul>
       <h3>Deliberate differences from the brief</h3><ul>${RESEARCH.deviations.map(s => `<li>${s}</li>`).join('')}</ul>
       <p class="muted">Facts in the info cards come from the nursery's website, Google reviews, Instagram and YouTube. Anything imagined (people, the café furniture, exact layouts) is visual only.</p>`;
     r.querySelector('.close').onclick = () => this.togglePanel('research');
@@ -382,12 +383,16 @@ export class UI {
     if (e.code === 'KeyN') { this.env.toggleNight(); this.syncNight(); }
     if (e.code === 'KeyO') { this.closeCard(false); this.player.toOverview(); }
     if (e.code === 'KeyP') this.startPresent();
+    if (this.talk && this.talk.talking && ['KeyE', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); this.talk.next(); return; }
+    if (this.talk && this.talk.talking && e.code === 'Escape') { this.talk.close(); return; }
+    if (e.code === 'KeyE' && this.talk && this.talk.near) { this.talk.open(this.talk.near); return; }
     if (e.code === 'KeyE' && this.lookTarget) this.openHotspot(this.lookTarget);
     if (e.code === 'Escape' && this.cardOpen) this.closeCard(false);
   }
   /** Click on the scene: directly clickable objects (via proxy boxes), otherwise grab the mouse for looking. */
   onCanvasClick(e) {
     if (this.present.active || this.lightbox.open) return;
+    if (this.talk && this.talk.talking && this.player.locked) { this.talk.next(); return; }
     const ndc = this.player.locked ? new THREE.Vector2(0, 0) : new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
     const proxies = [

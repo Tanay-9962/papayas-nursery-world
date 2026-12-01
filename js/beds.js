@@ -17,7 +17,7 @@ const PLAN = [
   ['vinca', 'salvia', 'shevanti', 'bougain', 'shevantiP'],
   ['green', 'shevanti', 'petunia', 'salvia', 'marigold'],
   ['shevantiP', 'hibiscus', 'shevantiW', 'green', 'vinca'],
-  ['salvia', 'marigold', 'ixora', 'shevantiP', 'shevanti'],
+  ['salvia', 'marigold', 'poinsettia', 'shevantiP', 'shevanti'],
   ['shevanti', 'acalypha', 'vinca', 'marigold', 'green'],
   ['hibiscus', 'shevantiW', 'salvia', 'petunia', 'bougain'],
   ['green', 'young', 'shevanti', 'green', 'salvia'],

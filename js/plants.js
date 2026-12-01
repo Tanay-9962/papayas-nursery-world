@@ -520,6 +520,7 @@ export const BED_TYPES = {
   bougain: { name: 'Bougainvillea', arch: ['shrub', { leaf: '#4a7f33', flowers: ['#c43a84', '#d24f94'], blooms: 4, r: 0.22, h: 0.7 }], far: ['#c43a84', '#d24f94'], fd: 0.25, tall: true },
   green: { name: 'Green shrubs', arch: ['shrub', { leaf: '#4b8a36', r: 0.21, h: 0.5 }], far: [], fd: 0, tall: true },
   ixora: { name: 'Ixora', arch: ['shrub', { leaf: '#36722e', flowers: ['#e9603a'], blooms: 4, r: 0.19, h: 0.5 }], far: ['#e9603a'], fd: 0.15, tall: true },
+  poinsettia: { name: 'Poinsettia', arch: ['shrub', { leaf: '#3c6e2e', r: 0.2, h: 0.5 }], far: ['#c8202e', '#d8303a'], fd: 0.6, tall: true },
   acalypha: { name: 'Acalypha', arch: ['shrub', { leaf: '#4d7a36', palette: ['#a2504a', '#c47466', '#7d3a3e', '#b9865a'], r: 0.18, h: 0.45 }], far: ['#a2504a', '#c47466'], fd: 0.5, tall: true },
   young: { name: 'Young stock', arch: ['mound', { leaf: '#57963d', flowers: [], dots: 0, heads: 0, r: 0.11, flat: 0.8 }], far: [], fd: 0 },
 };
