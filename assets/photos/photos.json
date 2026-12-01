@@ -1,0 +1,346 @@
+[
+  {
+    "id": "z0_roadside_dirt_parking",
+    "file": "z0_roadside_dirt_parking.jpg",
+    "zone": "Z0",
+    "subject": "Roadside dirt parking under trees",
+    "caption": "An unpaved dirt lay-by under large roadside trees, with parked scooters, a white car and a tempo traveller beside a dark compound wall.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z0_trambakeshwar_rd_layby",
+    "file": "z0_trambakeshwar_rd_layby.jpg",
+    "zone": "Z0",
+    "subject": "Trambakeshwar Road lay-by",
+    "caption": "The dirt lay-by seen from the highway: parked scooters and a tempo traveller under trees, with the asphalt road and a decorative arch to the right.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z1_entrance_marathi_sign_gate",
+    "file": "z1_entrance_marathi_sign_gate.jpg",
+    "zone": "Z1",
+    "subject": "Marathi brick sign and iron gate",
+    "caption": "The red-brick entrance wall with raised white Devanagari lettering ‘पापया’ज नर्सरी’ and a green leaf, a slim black iron gate, and flower beds on the paved path beyond.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z1_entrance_marathi_sign_hedge",
+    "file": "z1_entrance_marathi_sign_hedge.jpg",
+    "zone": "Z1",
+    "subject": "Marathi sign with variegated hedge",
+    "caption": "A closer view of the same brick wall and white Marathi lettering, with a dense variegated hedge planted along the base.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z1_entrance_english_logo_wall",
+    "file": "z1_entrance_english_logo_wall.jpg",
+    "zone": "Z1",
+    "subject": "English logotype wall and burgundy planting",
+    "caption": "The brick wall with raised white ‘PAPAYA’S NURSERY’ lettering, a green leaf and a green rule under the word NURSERY, above a mixed burgundy-and-green Acalypha hedge.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z1_brick_paver_walkway",
+    "file": "z1_brick_paver_walkway.jpg",
+    "zone": "Z1",
+    "subject": "Terracotta paver walkway at the entrance",
+    "caption": "A terracotta brick-paver walkway with magenta flowers in the foreground and the street, an auto-rickshaw and trees visible beyond the entrance.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z2_shop_hut_tile_roof",
+    "file": "z2_shop_hut_tile_roof.jpg",
+    "zone": "Z2",
+    "subject": "Shop hut with Mangalore tile roof",
+    "caption": "A low brick-and-timber shop hut with a terracotta Mangalore-tile roof and an open front, with rows of black-bag plants on wet paving in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z2_main_path_to_shop_hut",
+    "file": "z2_main_path_to_shop_hut.jpg",
+    "zone": "Z2",
+    "subject": "Main path toward the tiled shop hut",
+    "caption": "Looking down a red-earth path between pot rows toward the tiled-roof shop hut, with a palm on the left and tall rain trees behind.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z2_pots_pavilion_chrysanthemums",
+    "file": "z2_pots_pavilion_chrysanthemums.jpg",
+    "zone": "Z2",
+    "subject": "Pots pavilion and chrysanthemum path",
+    "caption": "A dark hipped-roof pavilion with timber ladder shelves of ceramic pots, hanging cane baskets and a WELCOME sign, reached by a path lined with pink chrysanthemums and potted hibiscus.",
+    "source": "papayasnursery.com"
+  },
+  {
+    "id": "z2_pottery_shed_evening",
+    "file": "z2_pottery_shed_evening.jpg",
+    "zone": "Z2",
+    "subject": "Pottery shed at night",
+    "caption": "Warm tube lights under exposed timber rafters, with white, cream and red ceramic pots on black-steel shelves and large dark-blue glazed urns in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z2_ceramic_pot_shelves",
+    "file": "z2_ceramic_pot_shelves.jpg",
+    "zone": "Z2",
+    "subject": "White ceramic pots on timber shelves",
+    "caption": "Timber shelves packed with small white ceramic pots, with a few greener plants on the upper racks.",
+    "source": "YouTube: Papaya’s nursery Nashik (PranayVlog2849)"
+  },
+  {
+    "id": "z3_open_bed_field_wide",
+    "file": "z3_open_bed_field_wide.jpg",
+    "zone": "Z3",
+    "subject": "Open display field",
+    "caption": "A wide view of the open bed field: dozens of rectangular beds of black-bag plants on red earth, colour blocks of chrysanthemums and other flowers, a greenhouse dome at the left and neighbouring buildings beyond the boundary.",
+    "source": "papayasnursery.com"
+  },
+  {
+    "id": "z3_beds_aisle_red_salvia",
+    "file": "z3_beds_aisle_red_salvia.jpg",
+    "zone": "Z3",
+    "subject": "Red salvia aisle and greenhouse",
+    "caption": "A long red-earth aisle between low beds of black polybags: red salvia on the left, mixed green and pink-flowered beds on the right, a brick hut with a tile roof at the far left and white greenhouse domes at the back.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z3_colorful_bed_rows",
+    "file": "z3_colorful_bed_rows.jpg",
+    "zone": "Z3",
+    "subject": "Colour-block flower beds",
+    "caption": "Rows of tightly packed beds in yellow, red, pink and green blocks, with a dirt path down the middle and trees at the far end.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_shevanti_field_rows",
+    "file": "z3_shevanti_field_rows.jpg",
+    "zone": "Z3",
+    "subject": "Shevanti (chrysanthemum) field",
+    "caption": "Long rows of clipped round shevanti mounds in black pots, with a red-brown earth path down the middle and palms in the distance.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_wishbone_flowers_crotons",
+    "file": "z3_wishbone_flowers_crotons.jpg",
+    "zone": "Z3",
+    "subject": "Wishbone-flower bed, crotons and a potted shrub",
+    "caption": "A ground bed of small purple-and-yellow wishbone flowers leading to a shrub in a terracotta bowl, with red bedding plants on the left, crotons on the right and the shop hut behind.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z3_cleome_greenhouse_dusk",
+    "file": "z3_cleome_greenhouse_dusk.jpg",
+    "zone": "Z3",
+    "subject": "Cleome bed and greenhouse at dusk",
+    "caption": "Tall cleome in flower in the foreground, with a large tree and a cream greenhouse dome behind them in warm dusk light.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_beds_greenhouse_neighbours",
+    "file": "z3_beds_greenhouse_neighbours.jpg",
+    "zone": "Z3",
+    "subject": "Bed field, greenhouse and neighbouring buildings",
+    "caption": "Open ground beds of mixed shrubs and flowers, with white greenhouse structures and neighbouring apartment buildings visible beyond the boundary.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_white_salvia_closeup",
+    "file": "z3_white_salvia_closeup.jpg",
+    "zone": "Z3",
+    "subject": "White salvia close-up",
+    "caption": "A close view of white salvia flower spikes and their green leaves.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_pink_chrysanthemum",
+    "file": "z3_pink_chrysanthemum.jpg",
+    "zone": "Z3",
+    "subject": "Pink chrysanthemum close-up",
+    "caption": "A close view of pink-lilac chrysanthemum blooms packed into a dense mound.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_heliconia_display_stand",
+    "file": "z3_heliconia_display_stand.jpg",
+    "zone": "Z3",
+    "subject": "Heliconia and a wrought-iron plant stand",
+    "caption": "An aisle with tall heliconia in bloom on the left and a black wrought-iron stand of potted plants on the right, with more beds and a palm beyond.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z3_shevanti_mounds",
+    "file": "z3_shevanti_mounds.jpg",
+    "zone": "Z3",
+    "subject": "Shevanti mounds in mixed colours",
+    "caption": "Rounded mounds of cream, white, rust and apricot shevanti in black pots, with a brick wall and white planters on steps behind them.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z4_shade_house_hanging_baskets",
+    "file": "z4_shade_house_hanging_baskets.jpg",
+    "zone": "Z4",
+    "subject": "Shade-house hanging baskets",
+    "caption": "Inside a shade-net house: hanging pots on a galvanised-pipe roof grid, with dense foliage plants packed at ground level.",
+    "source": "papayasnursery.com"
+  },
+  {
+    "id": "z4_shade_house_aisle",
+    "file": "z4_shade_house_aisle.jpg",
+    "zone": "Z4",
+    "subject": "Shade-house plant aisle",
+    "caption": "A muddy aisle under a shade-net roof, with snake plant and mixed shrubs in pots, and a neighbouring pale apartment building visible through the open side.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z4_impatiens_under_shade_net",
+    "file": "z4_impatiens_under_shade_net.jpg",
+    "zone": "Z4",
+    "subject": "Impatiens bed and hanging baskets",
+    "caption": "A dense bed of pink, white and red impatiens under shade net, with hanging baskets visible along the roof behind.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z4_raphis_palms",
+    "file": "z4_raphis_palms.jpg",
+    "zone": "Z4",
+    "subject": "Raphis palms under shade net",
+    "caption": "Raphis palms in a tight row under black shade net, with a wall of black netting and timber or steel poles behind them.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z4_money_plant_hanging",
+    "file": "z4_money_plant_hanging.jpg",
+    "zone": "Z4",
+    "subject": "Hanging money plants",
+    "caption": "Rows of lime-green money plants in black hanging pots on a shade-net wall, under an arched shade-net roof.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z4_aglaonema_closeup",
+    "file": "z4_aglaonema_closeup.jpg",
+    "zone": "Z4",
+    "subject": "Aglaonema close-up",
+    "caption": "A close view of silver-and-green aglaonema leaves in black pots on a stained concrete floor.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z4_shade_net_interior",
+    "file": "z4_shade_net_interior.jpg",
+    "zone": "Z4",
+    "subject": "Shade-net house interior",
+    "caption": "A long view down a shade-net house, with benches of mixed foliage plants receding under the net roof.",
+    "source": "YouTube: Papayas Nursery Nashik (Vaisa-15)"
+  },
+  {
+    "id": "z4_aquarium_tanks",
+    "file": "z4_aquarium_tanks.jpg",
+    "zone": "Z4",
+    "subject": "Aquarium tank racks",
+    "caption": "Rows of glass fish tanks on metal racks under a shade roof, with black trays of aquatic plants in the aisle.",
+    "source": "YouTube: Papaya’s nursery Nashik (PranayVlog2849)"
+  },
+  {
+    "id": "z4_aquarium_planted_tank",
+    "file": "z4_aquarium_planted_tank.jpg",
+    "zone": "Z4",
+    "subject": "Planted aquarium close-up",
+    "caption": "A close view of a planted glass tank, with aquatic plants, a yellow ornament and fish visible behind the glass.",
+    "source": "YouTube: Papaya’s nursery Nashik (PranayVlog2849)"
+  },
+  {
+    "id": "z4_aquarium_goldfish",
+    "file": "z4_aquarium_goldfish.jpg",
+    "zone": "Z4",
+    "subject": "Goldfish in a nursery tank",
+    "caption": "A goldfish swimming in a glass tank, with other fish slightly out of focus behind it.",
+    "source": "YouTube: Papaya’s nursery Nashik (PranayVlog2849)"
+  },
+  {
+    "id": "z5_greenhouse_benches_pothos",
+    "file": "z5_greenhouse_benches_pothos.jpg",
+    "zone": "Z5",
+    "subject": "Greenhouse benches with pothos and red foliage",
+    "caption": "Waist-high mesh benches inside a shade-net greenhouse, packed with lime-green pothos in black pots and a long run of red-and-green foliage plants to the left, with hanging baskets above.",
+    "source": "Google Maps"
+  },
+  {
+    "id": "z5_greenhouse_deck_pool_alocasia",
+    "file": "z5_greenhouse_deck_pool_alocasia.jpg",
+    "zone": "Z5",
+    "subject": "Orange deck, turquoise pool and alocasia",
+    "caption": "An orange timber boardwalk beside a turquoise pool inside the large greenhouse, with a black steel railing and a giant alocasia in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z5_greenhouse_interior_color",
+    "file": "z5_greenhouse_interior_color.jpg",
+    "zone": "Z5",
+    "subject": "Greenhouse interior with colourful benches",
+    "caption": "Inside a large greenhouse: benches of low green plants in the foreground, pink and red foliage further back, and hanging baskets under the shade-net roof.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z5_caladium_benches",
+    "file": "z5_caladium_benches.jpg",
+    "zone": "Z5",
+    "subject": "Red caladium on greenhouse benches",
+    "caption": "Benches of red and pink caladium (or similar foliage) in black pots under a greenhouse roof, with a wet earth aisle beside them.",
+    "source": "YouTube: Papaya’s nursery Nashik (PranayVlog2849)"
+  },
+  {
+    "id": "z5_seedling_bed",
+    "file": "z5_seedling_bed.jpg",
+    "zone": "Z5",
+    "subject": "Seedling bed in the greenhouse",
+    "caption": "A raised greenhouse bed of dark compost with a drip line, and a small seedling held in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z5_jade_plant_benches",
+    "file": "z5_jade_plant_benches.jpg",
+    "zone": "Z5",
+    "subject": "Jade plants on greenhouse benches",
+    "caption": "Dense rows of small jade plants in black pots on long greenhouse benches, with a single plant held in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z5_succulent_table",
+    "file": "z5_succulent_table.jpg",
+    "zone": "Z5",
+    "subject": "Succulent table display",
+    "caption": "Tiered nursery trays of succulents in small white pots, with a pink-and-grey succulent rosette held in the foreground.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z6_date_palm_terracotta_pots",
+    "file": "z6_date_palm_terracotta_pots.jpg",
+    "zone": "Z6",
+    "subject": "Date palm and terracotta pots",
+    "caption": "A date palm rising among terracotta water pots and mixed potted plants, with a white greenhouse dome in the background.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z6_topiary_shrubs_aisle",
+    "file": "z6_topiary_shrubs_aisle.jpg",
+    "zone": "Z6",
+    "subject": "Topiary shrubs along an aisle",
+    "caption": "Clipped topiary shrubs in terracotta pots along a dirt aisle, with more potted plants and trees beyond.",
+    "source": "Instagram @papayasnurseryofficial"
+  },
+  {
+    "id": "z7_potting_shed_soil",
+    "file": "z7_potting_shed_soil.jpg",
+    "zone": "Z7",
+    "subject": "Potting shed and soil heap",
+    "caption": "A large heap of red soil under a sheet roof, with stacks of black pots and staff filling bags in the potting shed.",
+    "source": "YouTube: Papayas Nursery Nashik (Vaisa-15)"
+  },
+  {
+    "id": "z7_pots_filled_with_mix",
+    "file": "z7_pots_filled_with_mix.jpg",
+    "zone": "Z7",
+    "subject": "Pots filled with potting mix",
+    "caption": "A dense array of black nursery pots freshly filled with red-brown potting mix, stacked in the potting yard.",
+    "source": "YouTube: Papayas Nursery Nashik (Vaisa-15)"
+  }
+]

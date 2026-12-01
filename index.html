@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Papaya's Nursery, Nashik · Walk the nursery in 3D</title>
+<meta name="description" content="A walkable 3D recreation of Papaya's Nursery on Trambakeshwar Road, Satpur, Nashik.">
+<link rel="icon" href="./assets/logo.jpg">
+<link rel="stylesheet" href="./css/fonts.css">
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./assets/lib/three/three.module.js",
+  "three/addons/": "./assets/lib/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- Loading screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <img src="./assets/logo.jpg" alt="Papaya's Nursery logo" class="loader-logo">
+    <p class="loader-tag">Welcome to the shelter where Nature &amp; Environment blends together</p>
+    <div class="loader-bar"><div id="loader-fill"></div></div>
+    <p id="loader-status" class="loader-status">Preparing the red earth…</p>
+    <div class="loader-btns"><button id="enter-btn" class="enter-btn" disabled>Enter &amp; explore</button><button id="present-btn" class="enter-btn ghost" disabled>▶ Present</button></div>
+    <p class="loader-sub">Satpur, Nashik · since 1990</p>
+  </div>
+</div>
+
+<!-- UI layer -->
+<div id="ui" class="hidden">
+  <header class="brand">
+    <img src="./assets/logo.jpg" alt="">
+    <div><strong>Papaya's Nursery</strong><span>Satpur, Nashik</span></div>
+  </header>
+
+  <div id="crosshair"></div>
+  <div id="look-hint" class="look-hint hidden">Press <kbd>E</kbd> · <span></span></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="hotspot-layer"></div>
+
+  <aside id="card" class="card hidden" aria-live="polite">
+    <span id="card-zone" class="chip"></span>
+    <h2 id="card-title"></h2>
+    <p id="card-body"></p>
+    <div class="card-actions">
+      <button id="card-back">← Back</button>
+      <button id="card-close" class="primary">Keep exploring</button>
+    </div>
+  </aside>
+
+  <div id="menu-areas" class="menu hidden"></div>
+  <div id="menu-seasons" class="menu hidden"></div>
+
+  <aside id="research" class="research hidden"></aside>
+  <aside id="help" class="help hidden"></aside>
+  <div id="flows-legend" class="legend hidden">
+    <div><i class="l-green"></i>Customer journey</div>
+    <div><i class="l-orange"></i>Staff &amp; goods</div>
+    <div><i class="l-grey"></i>Stock arriving</div>
+  </div>
+
+  <canvas id="minimap" width="360" height="200"></canvas>
+
+  <nav id="bar" class="bar"></nav>
+
+  <div id="joystick" class="joystick hidden"><div class="knob"></div></div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
